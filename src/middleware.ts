@@ -15,8 +15,11 @@ export const onRequest = defineMiddleware(async ({ request, url }, next) => {
   }
 
   const { env } = await import("cloudflare:workers");
-  const user = env.CMS_BASIC_AUTH_USER;
-  const password = env.CMS_BASIC_AUTH_PASSWORD;
+  // Secrets set in the Cloudflare dashboard, so they are not in the generated Env type.
+  const { CMS_BASIC_AUTH_USER: user, CMS_BASIC_AUTH_PASSWORD: password } = env as unknown as {
+    CMS_BASIC_AUTH_USER?: string;
+    CMS_BASIC_AUTH_PASSWORD?: string;
+  };
 
   if (!user || !password) {
     return new Response("CMS auth is not configured yet.", { status: 503 });

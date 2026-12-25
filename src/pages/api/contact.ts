@@ -39,7 +39,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const { env } = await import("cloudflare:workers");
   const { EmailMessage } = await import("cloudflare:email");
-  const binding = (env as { SEND_EMAIL?: { send(m: unknown): Promise<void> } }).SEND_EMAIL;
+  const binding = (env as unknown as { SEND_EMAIL?: { send(m: unknown): Promise<unknown> } }).SEND_EMAIL;
   if (!binding) return json({ error: "Contact form is not configured" }, 500);
 
   const raw = [
