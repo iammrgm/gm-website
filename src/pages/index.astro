@@ -68,7 +68,7 @@ const atmosphere = [
           </div>
           <figcaption class="mt-2 flex items-center justify-between gap-4">
             <span class="meta truncate">Film · A New Interface for Culture</span>
-            <button type="button" class="meta shrink-0 text-fg hover:underline" data-hero-toggle aria-pressed="false">Pause</button>
+            <button type="button" class="meta shrink-0 text-fg hover:underline" data-hero-toggle>Pause</button>
           </figcaption>
         </figure>
       </div>
@@ -230,7 +230,6 @@ const atmosphere = [
       if (paused) film.pause();
       else film.play().catch(() => {});
       toggle.textContent = paused ? "Play" : "Pause";
-      toggle.setAttribute("aria-pressed", String(paused));
     };
     toggle.addEventListener("click", () => set(!film.paused));
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return set(true);

@@ -33,7 +33,7 @@ import { CLIENT_FILMS } from "../lib/brands";
     }
   </ul>
   <div class="mt-4 flex items-center justify-between gap-5">
-    <button type="button" class="meta text-fg hover:underline" data-films-toggle aria-pressed="false">Pause films</button>
+    <button type="button" class="meta text-fg hover:underline" data-films-toggle>Pause films</button>
     <span class="flex gap-2">
       <button type="button" class="film-arrow" data-films-step="-1" aria-label="Previous film">←</button>
       <button type="button" class="film-arrow" data-films-step="1" aria-label="Next film">→</button>
@@ -56,7 +56,6 @@ import { CLIENT_FILMS } from "../lib/brands";
 
     const sync = () => {
       toggle.textContent = paused ? "Play films" : "Pause films";
-      toggle.setAttribute("aria-pressed", String(paused));
       videos.forEach((v) => {
         if (!paused && visible.has(v)) {
           v.muted = true;
@@ -94,7 +93,7 @@ import { CLIENT_FILMS } from "../lib/brands";
           dir > 0
             ? items.find((li) => li.offsetLeft - row.offsetLeft > left + 8)
             : [...items].reverse().find((li) => li.offsetLeft - row.offsetLeft < left - 8);
-        row.scrollTo({ left: target ? target.offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft) : dir > 0 ? row.scrollWidth : 0, behavior: "smooth" });
+        row.scrollTo({ left: target ? target.offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft) : dir > 0 ? row.scrollWidth : 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       })
     );
     sync();
