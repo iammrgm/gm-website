@@ -1,1 +1,2 @@
-RESEND_API_KEY=your_resend_api_key_here
+CMS_BASIC_AUTH_USER=your_cms_username_here
+CMS_BASIC_AUTH_PASSWORD=your_cms_password_here

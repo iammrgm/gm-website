@@ -79,7 +79,7 @@ const lead = LEAD_SLUGS.has(entry.id) ? entry.data.cover : undefined;
 const gallery = [...new Set([entry.data.cover, ...images])].filter((src) => src !== lead);
 const facts = [
   ...(entry.data.artist ? [{ label: "Artist", value: entry.data.artist }] : []),
-  { label: "Client", value: clients.map((c) => c.name).join(", "), links: clients },
+  { label: "Client", value: clients.map((c) => c.name).join(", ") },
   ...(entry.data.role ? [{ label: "Role", value: entry.data.role }] : []),
   { label: "Period", value: duration },
   { label: "Location", value: location },
