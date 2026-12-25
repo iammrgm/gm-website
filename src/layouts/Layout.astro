@@ -26,6 +26,8 @@ const {
 const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url.origin).toString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).toString();
 
+const is404 = Astro.url.pathname.replace(/\/$/, "") === "/404";
+
 const graph = pageGraph({ url: canonicalUrl, title, description, profile });
 ---
 
@@ -40,7 +42,7 @@ const graph = pageGraph({ url: canonicalUrl, title, description, profile });
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={canonicalUrl} />
+    {!is404 && <link rel="canonical" href={canonicalUrl} />}
     {noindex && <meta name="robots" content="noindex,follow" />}
     <title>{title}</title>
     <meta name="description" content={description} />
