@@ -5,7 +5,7 @@ import Footer from "../components/Footer.astro";
 import Nav from "../components/Nav.astro";
 import { pageGraph, PROFILES } from "../lib/identity";
 import fontMediumUrl from "../fonts/MonumentGrotesk-Medium.woff2?url";
-import fontBoldUrl from "../fonts/MonumentGrotesk-Bold.woff2?url";
+import fontRegularUrl from "../fonts/MonumentGrotesk-Regular.woff2?url";
 
 interface Props {
   title: string;
@@ -34,8 +34,8 @@ const graph = pageGraph({ url: canonicalUrl, title, description, profile });
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={fontRegularUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontMediumUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={fontBoldUrl} as="font" type="font/woff2" crossorigin />
     <meta name="google-site-verification" content="NEG8D2K0dc3PcRrwDLIjcKDZf7b_mIpBHlejomhGZ6g" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
