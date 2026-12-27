@@ -24,7 +24,6 @@ export const LOGOS = {
   hlls: logo("hlls.svg", "H.LLS", 6.87),
   mulaa: logo("mulaa-joans.svg", "Mulaa Joans", 4.62),
   atlantic: logo("atlantic.svg", "Atlantic Records", 1.57),
-  you: logo("you-studio.svg", "YOU Studio", 2.83),
   gshock: logo("g-shock.svg", "G-SHOCK", 6.22),
   navinder: logo("navinder-nangla.svg", "Navinder Nangla", 0.95),
   genesys: logo("genesys.svg", "Genesys", 1.54),
@@ -48,7 +47,7 @@ export interface WallEntry {
 const xyz = (labsSlug: string, title: string) => ({ href: departmntWorkUrl(labsSlug), label: `${title}, case study on departmnt.xyz` });
 const here = (slug: string, title: string) => ({ href: `/work/${slug}/`, label: `${title}, case study` });
 
-/** The logo wall, in reading order. Fourteen marks plus one blank cell close the grid. */
+/** The logo wall, in reading order. Thirteen marks plus two blank cells close the grid. */
 export const LOGO_WALL: WallEntry[] = [
   { logo: LOGOS.crocsKasina, ...xyz("kasina-crocs", "Kasina × Crocs") },
   { logo: LOGOS.gshock, ...xyz("who-eats-art-gshock", "G-SHOCK × Who Eats Art") },
@@ -65,7 +64,6 @@ export const LOGO_WALL: WallEntry[] = [
   { logo: LOGOS.genesys, ...xyz("genesys", "Genesys") },
   { logo: LOGOS.mulaa, ...xyz("mulaa-joans", "Mulaa Joans × Atlantic Records") },
   { logo: LOGOS.navinder, ...xyz("navinder-nangla", "Navinder Nangla × END.") },
-  { logo: LOGOS.you, ...xyz("you-studio", "YOU Studio") },
 ];
 
 /** Mark shown on each DEPARTMNT project card, keyed by work entry id. */
@@ -73,7 +71,6 @@ export const WORK_LOGO: Record<string, Logo> = {
   "crocs-kasina": LOGOS.crocsKasina,
   "hlls-10k-projects": LOGOS.hlls,
   "mulaa-joans-atlantic": LOGOS.mulaa,
-  "you-studio": LOGOS.you,
   "g-shock-who-eats-art": LOGOS.gshock,
   "navinder-nangla": LOGOS.navinder,
   genesys: LOGOS.genesys,
